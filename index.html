@@ -653,7 +653,7 @@ body.admin-mode .admin-only { display:block !important; }
               <div style="font-size:12px; color:var(--gray-400); margin-bottom:8px;">Dry-clean / Laundry / Ironing — Terms &amp; Conditions</div>
               <ol class="terms-list">
                 <li class="highlight">每次最低消費$300起；需至少提前 1 天預約。<span class="term-en">Min. spend $300+ per order; book 1 day in advance.</span></li>
-                <li>童裝／淨熨優惠：正價 8 折。<span class="term-en">Children's items &amp; ironing-only: Member 20% off listed price.</span></li>
+                <li>童裝／淨熨優惠：正價 8 折。<span class="term-en">Children's items &amp; ironing-only: Enjoy 20% OFF if member 會員八折 listed price.</span></li>
                 <li>摺衫服務：另加 $2／件。<span class="term-en">Folding Service is extra $2 per item.</span></li>
                 <li>釘珠、絲質、燈芯絨／厚絨、麻質：加收 30% 服務費。<span class="term-en">Beaded / silk / corduroy / thick velvet / linen: 30% upcharge.</span></li>
                 <li>毛領／毛邊／帽／配飾附加費：每款／每件加收 $10–$100（按大小及款式而定）。<span class="term-en">Detachable fur collar/trim/hood/accessories: +$10–$100 per item (size-dependent).</span></li>
@@ -673,12 +673,12 @@ body.admin-mode .admin-only { display:block !important; }
           <div class="accordion-body">
             <div class="info-box green" style="margin-bottom:16px"><span class="info-box-icon">🎉</span><div><strong>Members can enjoy 20% off </strong> for e-payments on eligible services. 會員使用電子支付，指定服務可享8折優惠。</div></div>
             <div class="info-box red" style="margin-bottom:16px"><span class="info-box-icon">🚫</span><div><strong>Cash NOT accepted. 不接受現金。</strong></div></div>
-            <div class="discount-card" onclick="selectPayment(this,'fps')"><span class="discount-icon">🏦</span><div class="discount-info"><h4>FPS 轉數快</h4><p>Instant bank transfer</p></div><span class="discount-badge">Member 20% OFF</span></div>
-            <div class="discount-card" onclick="selectPayment(this,'payme')"><span class="discount-icon">💜</span><div class="discount-info"><h4>PayMe</h4><p>HSBC PayMe</p></div><span class="discount-badge">Member 20% OFF</span></div>
-            <div class="discount-card" onclick="selectPayment(this,'alipay')"><span class="discount-icon">🔵</span><div class="discount-info"><h4>AlipayHK 支付寶</h4><p>Alipay Hong Kong</p></div><span class="discount-badge">Member 20% OFF</span></div>
-            <div class="discount-card" onclick="selectPayment(this,'wechat')"><span class="discount-icon">🟢</span><div class="discount-info"><h4>WeChat Pay HK</h4><p>微信支付</p></div><span class="discount-badge">Member 20% OFF</span></div>
-            <div class="discount-card" onclick="selectPayment(this,'credit_card')"><span class="discount-icon">💳</span><div class="discount-info"><h4>Credit Card 信用卡</h4><p>Visa, Mastercard, UnionPay</p></div><span class="discount-badge">Member 20% OFF</span></div>
-            <div class="discount-card" onclick="selectPayment(this,'bank_transfer')"><span class="discount-icon">🏧</span><div class="discount-info"><h4>Bank Transfer 銀行轉賬</h4><p>Direct bank/ATM transfer</p></div><span class="discount-badge">Member 20% OFF</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'fps')"><span class="discount-icon">🏦</span><div class="discount-info"><h4>FPS 轉數快</h4><p>Instant bank transfer</p></div><span class="discount-badge">Enjoy 20% OFF if member 會員八折</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'payme')"><span class="discount-icon">💜</span><div class="discount-info"><h4>PayMe</h4><p>HSBC PayMe</p></div><span class="discount-badge">Enjoy 20% OFF if member 會員八折</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'alipay')"><span class="discount-icon">🔵</span><div class="discount-info"><h4>AlipayHK 支付寶</h4><p>Alipay Hong Kong</p></div><span class="discount-badge">Enjoy 20% OFF if member 會員八折</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'wechat')"><span class="discount-icon">🟢</span><div class="discount-info"><h4>WeChat Pay HK</h4><p>微信支付</p></div><span class="discount-badge">Enjoy 20% OFF if member 會員八折</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'credit_card')"><span class="discount-icon">💳</span><div class="discount-info"><h4>Credit Card 信用卡</h4><p>Visa, Mastercard, UnionPay</p></div><span class="discount-badge">Enjoy 20% OFF if member 會員八折</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'bank_transfer')"><span class="discount-icon">🏧</span><div class="discount-info"><h4>Bank Transfer 銀行轉賬</h4><p>Direct bank/ATM transfer</p></div><span class="discount-badge">Enjoy 20% OFF if member 會員八折</span></div>
           </div>
         </div>
       </div>
@@ -1200,22 +1200,14 @@ function getMinOrder() { return isRemoteArea() ? CONFIG.MIN_ORDER_REMOTE : CONFI
 function getSelectedDistrict() { return document.getElementById('customerArea').value; }
 
 /* ================================================================
-   DATE & TIME SLOT — NEW RULES
-   No same-day pickup. Must book at least 1 day ahead.
-   Before 4pm: next-day all slots (including morning before 10am).
-   After 4pm: next-day only 1pm+ slots.
-   Last pickup daily: 10pm.
-   10 quota per day.
-   Fri/Sat orders for Mon/Tue: if quota full, earliest Wed.
+   DATE & TIME SLOT
    ================================================================ */
 function isSunday(dateStr) {
   return new Date(dateStr + 'T00:00:00').getDay() === 0;
 }
 
-/* No same-day pickup allowed */
 function canPickupToday() { return false; }
 
-/* Check if current time is before 4pm cutoff */
 function isBeforeCutoff() {
   return new Date().getHours() < CONFIG.CUTOFF_HOUR;
 }
@@ -1257,10 +1249,8 @@ function formatDatePlain(dateStr) {
 
 function isToday(dateStr) { return dateStr === getTodayStr(); }
 
-/* Returns the next calendar day string (tomorrow) */
 function getTomorrowStr() { return dateToStr(getDateOffset(1)); }
 
-/* Get available time slots for a given date */
 function getAvailableSlots(dateStr, district) {
   var zone = getDistrictZone(district);
   var isSpecialArea = (zone === 'special');
@@ -1271,18 +1261,14 @@ function getAvailableSlots(dateStr, district) {
   var slots = [];
 
   if (isTomorrow && !beforeCutoff) {
-    /* Ordered after 4pm → next day only 1pm+ pickup */
     slots.push('slotC', 'slotD');
-    /* slotSpecial (09:00-12:00) is before 1pm, not available */
   } else {
-    /* Before 4pm for tomorrow, or any date 2+ days out → all slots */
     slots.push('slotA', 'slotC', 'slotD');
     if (isSpecialArea) slots.push('slotSpecial');
   }
   return slots;
 }
 
-/* Find next N non-Sunday dates starting from tomorrow */
 function getNextAvailableDates(count) {
   var dates = [];
   var offset = 1;
@@ -1331,7 +1317,7 @@ function updateCutoffNotice() {
 }
 
 function updateWeekendNotice() {
-  var dayOfWeek = new Date().getDay(); /* 0=Sun, 5=Fri, 6=Sat */
+  var dayOfWeek = new Date().getDay();
   var el = document.getElementById('weekendQuotaNotice');
   if (el) {
     el.style.display = (dayOfWeek === 5 || dayOfWeek === 6) ? 'flex' : 'none';
@@ -1342,12 +1328,10 @@ function renderDateButtons() {
   var grid = document.getElementById('quickDateGrid');
   grid.innerHTML = '';
 
-  /* Get next 3 available (non-Sunday) dates starting from tomorrow */
   var availDates = getNextAvailableDates(3);
   var tomorrow = getTomorrowStr();
   var beforeCutoff = isBeforeCutoff();
 
-  /* Collect dateStr values for checking if selectedDate is among quick buttons */
   var quickDateStrs = availDates.map(function(d) { return d.dateStr; });
 
   availDates.forEach(function(d, idx) {
@@ -1362,7 +1346,6 @@ function renderDateButtons() {
     var noteText = '';
     var noteClass = '';
 
-    /* If selecting tomorrow and it's after 4pm, warn about limited slots */
     if (isTom && !beforeCutoff) {
       noteText = '1pm後收件 After 1pm only';
       noteClass = 'orange';
@@ -1382,7 +1365,6 @@ function renderDateButtons() {
     grid.appendChild(div);
   });
 
-  /* Custom date picker button */
   var isCustomSelected = selectedDate && quickDateStrs.indexOf(selectedDate) === -1;
   var customDiv = document.createElement('div');
   customDiv.className = 'date-btn' + (isCustomSelected ? ' selected' : '');
@@ -1403,7 +1385,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (dateStr === '__custom__') {
       document.getElementById('customDateWrap').style.display = 'block';
-      /* Min date is tomorrow */
       var minDate = getTomorrowStr();
       var picker = document.getElementById('pickupDateInput');
       picker.setAttribute('min', minDate);
@@ -1424,7 +1405,6 @@ function onCustomDatePicked(value) {
     document.getElementById('pickupDateInput').value = '';
     return;
   }
-  /* Must be at least tomorrow */
   var today = getTodayStr();
   if (value <= today) {
     showModal('不設即日收件 No Same-Day Pickup', '所有訂單需至少提前1天預約。請選擇明天或之後的日期。All orders require at least 1 day advance booking. Please select tomorrow or later.');
@@ -1674,9 +1654,13 @@ function buildSummary() {
   document.getElementById('sumNotesRow').style.display = notes ? 'flex' : 'none';
   if (notes) document.getElementById('sumNotes').textContent = notes;
 
+  /* ✅ FIX 1: Defined 'tag' variable — was previously undefined and caused a crash */
   var servHTML = '', hasDisc = false, hasNoDisc = false;
   selectedServices.forEach(function(s) {
     var svc = SERVICE_INFO[s];
+    var tag = svc.discountable
+      ? '<span style="color:#047857">✓ Enjoy 20% OFF if member 會員八折</span>'
+      : '<span style="color:#dc2626">No Discount 原價</span>';
     servHTML += '<div class="summary-row"><span class="label">' + svc.name + '</span><span class="value" style="font-size:12px">' + tag + '</span></div>';
     if (svc.discountable) hasDisc = true; else hasNoDisc = true;
   });
@@ -1684,7 +1668,7 @@ function buildSummary() {
 
   if (selectedPayment && PAYMENT_METHODS[selectedPayment]) {
     document.getElementById('sumPaymentRow').style.display = 'flex';
-    document.getElementById('sumPayment').textContent = PAYMENT_METHODS[selectedPayment].name + ' (Member 20% off)';
+    document.getElementById('sumPayment').textContent = PAYMENT_METHODS[selectedPayment].name + ' (Enjoy 20% OFF if member 會員八折)';
   } else { document.getElementById('sumPaymentRow').style.display = 'none'; }
 
   if (uploadedPhotos.length > 0) {
@@ -1811,9 +1795,11 @@ function submitOrder() {
   msg += ln;
   msg += ln;
 
+  /* ✅ FIX 2: Defined 'discNote' variable inside the loop — was previously undefined and caused a crash */
   msg += '[Services 服務項目]' + ln;
   orderData.services.forEach(function(s) {
     var svc = SERVICE_INFO[s];
+    var discNote = svc.discountable ? '(Enjoy 20% OFF if member 會員八折)' : '(No Discount 原價無折)';
     msg += '- ' + svc.nameCN + ' / ' + svc.nameEN + ' ' + discNote + ln;
   });
   msg += ln;
