@@ -653,7 +653,7 @@ body.admin-mode .admin-only { display:block !important; }
               <div style="font-size:12px; color:var(--gray-400); margin-bottom:8px;">Dry-clean / Laundry / Ironing — Terms &amp; Conditions</div>
               <ol class="terms-list">
                 <li class="highlight">每次最低消費$300起；需至少提前 1 天預約。<span class="term-en">Min. spend $300+ per order; book 1 day in advance.</span></li>
-                <li>童裝／淨熨優惠：正價 8 折。<span class="term-en">Children's items &amp; ironing-only: 20% off listed price.</span></li>
+                <li>童裝／淨熨優惠：正價 8 折。<span class="term-en">Children's items &amp; ironing-only: Member 20% off listed price.</span></li>
                 <li>摺衫服務：另加 $2／件。<span class="term-en">Folding Service is extra $2 per item.</span></li>
                 <li>釘珠、絲質、燈芯絨／厚絨、麻質：加收 30% 服務費。<span class="term-en">Beaded / silk / corduroy / thick velvet / linen: 30% upcharge.</span></li>
                 <li>毛領／毛邊／帽／配飾附加費：每款／每件加收 $10–$100（按大小及款式而定）。<span class="term-en">Detachable fur collar/trim/hood/accessories: +$10–$100 per item (size-dependent).</span></li>
@@ -673,12 +673,12 @@ body.admin-mode .admin-only { display:block !important; }
           <div class="accordion-body">
             <div class="info-box green" style="margin-bottom:16px"><span class="info-box-icon">🎉</span><div><strong>Members can enjoy 20% Discount</strong> for ALL electronic payments on eligible services.</div></div>
             <div class="info-box red" style="margin-bottom:16px"><span class="info-box-icon">🚫</span><div><strong>Cash NOT accepted. 不接受現金。</strong></div></div>
-            <div class="discount-card" onclick="selectPayment(this,'fps')"><span class="discount-icon">🏦</span><div class="discount-info"><h4>FPS 轉數快</h4><p>Instant bank transfer</p></div><span class="discount-badge">20% OFF</span></div>
-            <div class="discount-card" onclick="selectPayment(this,'payme')"><span class="discount-icon">💜</span><div class="discount-info"><h4>PayMe</h4><p>HSBC PayMe</p></div><span class="discount-badge">20% OFF</span></div>
-            <div class="discount-card" onclick="selectPayment(this,'alipay')"><span class="discount-icon">🔵</span><div class="discount-info"><h4>AlipayHK 支付寶</h4><p>Alipay Hong Kong</p></div><span class="discount-badge">20% OFF</span></div>
-            <div class="discount-card" onclick="selectPayment(this,'wechat')"><span class="discount-icon">🟢</span><div class="discount-info"><h4>WeChat Pay HK</h4><p>微信支付</p></div><span class="discount-badge">20% OFF</span></div>
-            <div class="discount-card" onclick="selectPayment(this,'credit_card')"><span class="discount-icon">💳</span><div class="discount-info"><h4>Credit Card 信用卡</h4><p>Visa, Mastercard, UnionPay</p></div><span class="discount-badge">20% OFF</span></div>
-            <div class="discount-card" onclick="selectPayment(this,'bank_transfer')"><span class="discount-icon">🏧</span><div class="discount-info"><h4>Bank Transfer 銀行轉賬</h4><p>Direct bank/ATM transfer</p></div><span class="discount-badge">20% OFF</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'fps')"><span class="discount-icon">🏦</span><div class="discount-info"><h4>FPS 轉數快</h4><p>Instant bank transfer</p></div><span class="discount-badge">Member 20% OFF</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'payme')"><span class="discount-icon">💜</span><div class="discount-info"><h4>PayMe</h4><p>HSBC PayMe</p></div><span class="discount-badge">Member 20% OFF</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'alipay')"><span class="discount-icon">🔵</span><div class="discount-info"><h4>AlipayHK 支付寶</h4><p>Alipay Hong Kong</p></div><span class="discount-badge">Member 20% OFF</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'wechat')"><span class="discount-icon">🟢</span><div class="discount-info"><h4>WeChat Pay HK</h4><p>微信支付</p></div><span class="discount-badge">Member 20% OFF</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'credit_card')"><span class="discount-icon">💳</span><div class="discount-info"><h4>Credit Card 信用卡</h4><p>Visa, Mastercard, UnionPay</p></div><span class="discount-badge">Member 20% OFF</span></div>
+            <div class="discount-card" onclick="selectPayment(this,'bank_transfer')"><span class="discount-icon">🏧</span><div class="discount-info"><h4>Bank Transfer 銀行轉賬</h4><p>Direct bank/ATM transfer</p></div><span class="discount-badge">Member 20% OFF</span></div>
           </div>
         </div>
       </div>
@@ -1677,7 +1677,6 @@ function buildSummary() {
   var servHTML = '', hasDisc = false, hasNoDisc = false;
   selectedServices.forEach(function(s) {
     var svc = SERVICE_INFO[s];
-    var tag = svc.discountable ? '✅ Discount OK' : '🚫 No Discount';
     servHTML += '<div class="summary-row"><span class="label">' + svc.name + '</span><span class="value" style="font-size:12px">' + tag + '</span></div>';
     if (svc.discountable) hasDisc = true; else hasNoDisc = true;
   });
@@ -1685,7 +1684,7 @@ function buildSummary() {
 
   if (selectedPayment && PAYMENT_METHODS[selectedPayment]) {
     document.getElementById('sumPaymentRow').style.display = 'flex';
-    document.getElementById('sumPayment').textContent = PAYMENT_METHODS[selectedPayment].name + ' (20% off)';
+    document.getElementById('sumPayment').textContent = PAYMENT_METHODS[selectedPayment].name + ' (Member 20% off)';
   } else { document.getElementById('sumPaymentRow').style.display = 'none'; }
 
   if (uploadedPhotos.length > 0) {
@@ -1710,7 +1709,7 @@ function buildSummary() {
 
   if (selectedPayment && hasDisc) {
     document.getElementById('sumDiscountRow').style.display = 'flex';
-    document.getElementById('sumDiscount').textContent = '20% off eligible services 合資格服務八折';
+    document.getElementById('sumDiscount').textContent = 'Enjoy 20% off if member 會員可享八折優惠';
   } else { document.getElementById('sumDiscountRow').style.display = 'none'; }
 
   if (driverResult) {
@@ -1815,7 +1814,6 @@ function submitOrder() {
   msg += '[Services 服務項目]' + ln;
   orderData.services.forEach(function(s) {
     var svc = SERVICE_INFO[s];
-    var discNote = svc.discountable ? '(Discount OK 可享折扣)' : '(No Discount 原價無折)';
     msg += '- ' + svc.nameCN + ' / ' + svc.nameEN + ' ' + discNote + ln;
   });
   msg += ln;
@@ -1837,7 +1835,7 @@ function submitOrder() {
     msg += 'Stairs Fee 樓梯費: HK$' + orderData.stairs + ' (' + floors + ' floor(s) 層, ' + tripLabel + ')' + ln;
   }
   if (orderData.payment) {
-    msg += 'Payment 付款方式: ' + orderData.payment.nameCN + ' -> 20% off eligible services 合資格服務八折' + ln;
+    msg += 'Payment 付款方式: ' + orderData.payment.nameCN + ' -> Enjoy 20% off if member 會員可享八折優惠' + ln;
   }
   msg += ln;
 
